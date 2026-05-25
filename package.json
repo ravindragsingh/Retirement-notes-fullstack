@@ -1,0 +1,43 @@
+{
+  "name": "retirement-notes-app",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run api\" \"npm run client\"",
+    "api": "node src/api/server.js",
+    "client": "vite --port 3000",
+    "build": "vite build",
+    "test": "jest --forceExit",
+    "test:unit": "jest tests/unit --forceExit",
+    "test:integration": "jest tests/integration --forceExit"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.22.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.23.0",
+    "@babel/preset-env": "^7.23.0",
+    "@babel/preset-react": "^7.22.15",
+    "@testing-library/jest-dom": "^6.1.4",
+    "@testing-library/react": "^14.0.0",
+    "@testing-library/user-event": "^14.5.1",
+    "@vitejs/plugin-react": "^4.1.1",
+    "babel-jest": "^29.7.0",
+    "concurrently": "^8.2.2",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
+    "supertest": "^6.3.3",
+    "vite": "^5.0.0"
+  },
+  "jest": {
+    "transform": { "^.+\\.[jt]sx?$": "babel-jest" },
+    "testEnvironment": "jsdom",
+    "setupFilesAfterEnv": ["@testing-library/jest-dom"],
+    "testMatch": ["**/tests/**/*.test.[jt]s?(x)"],
+    "moduleNameMapper": { "\\.(css|less|scss)$": "<rootDir>/tests/__mocks__/styleMock.js" }
+  }
+}
